@@ -16,11 +16,15 @@
       background: #111;
       color: white;
       font-family: Arial, sans-serif;
+    }
 
-      min-height: 100vh;
+    .page {
+      width: 100%;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      gap: 40px;
+      padding: 30px 0;
     }
 
     .gallery {
@@ -34,7 +38,7 @@
       align-items: center;
     }
 
-    #image {
+    .gallery img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
@@ -86,10 +90,18 @@
       z-index: 10;
     }
 
+    .divider {
+      width: 80%;
+      max-width: 1000px;
+      height: 1px;
+      background: #444;
+    }
+
     @media (max-width: 700px) {
+
       .gallery {
         width: 100%;
-        height: 100vh;
+        height: 85vh;
       }
 
       .arrow {
@@ -111,32 +123,74 @@
 
 <body>
 
-  <div class="gallery">
+  <div class="page">
 
-    <button
-      class="arrow left"
-      onclick="previousImage()"
-      aria-label="Vorheriges Bild"
-    >
-      &#10094;
-    </button>
+    <!-- ERSTES BILDKARUSSELL -->
 
-    <img id="image" alt="Handbuch-Seite">
+    <div class="gallery">
 
-    <button
-      class="arrow right"
-      onclick="nextImage()"
-      aria-label="Nächstes Bild"
-    >
-      &#10095;
-    </button>
+      <button
+        class="arrow left"
+        onclick="previousImage1()"
+        aria-label="Vorheriges Bild"
+      >
+        &#10094;
+      </button>
 
-    <div class="counter" id="counter"></div>
+      <img id="image1" alt="Handbuch Seite">
+
+      <button
+        class="arrow right"
+        onclick="nextImage1()"
+        aria-label="Nächstes Bild"
+      >
+        &#10095;
+      </button>
+
+      <div class="counter" id="counter1"></div>
+
+    </div>
+
+
+    <div class="divider"></div>
+
+
+    <!-- ZWEITES BILDKARUSSELL -->
+
+    <div class="gallery">
+
+      <button
+        class="arrow left"
+        onclick="previousImage2()"
+        aria-label="Vorheriges Bild"
+      >
+        &#10094;
+      </button>
+
+      <img id="image2" alt="Handbuch Seite">
+
+      <button
+        class="arrow right"
+        onclick="nextImage2()"
+        aria-label="Nächstes Bild"
+      >
+        &#10095;
+      </button>
+
+      <div class="counter" id="counter2"></div>
+
+    </div>
 
   </div>
 
+
   <script>
-    const images = [
+
+    /* =========================
+       ERSTES BILDKARUSSELL
+       ========================= */
+
+    const images1 = [
       "bilder/Handbuch.jpg",
       "bilder/Handbuch(1).jpg",
       "bilder/Handbuch(2).jpg",
@@ -161,49 +215,129 @@
       "bilder/Handbuch(21).jpg"
     ];
 
-    let currentImage = 0;
+    let currentImage1 = 0;
 
-    const imageElement = document.getElementById("image");
-    const counterElement = document.getElementById("counter");
+    const imageElement1 =
+      document.getElementById("image1");
 
-    function showImage() {
-      imageElement.src = images[currentImage];
+    const counterElement1 =
+      document.getElementById("counter1");
 
-      counterElement.textContent =
-        (currentImage + 1) + " / " + images.length;
+
+    function showImage1() {
+
+      imageElement1.src =
+        images1[currentImage1];
+
+      counterElement1.textContent =
+        (currentImage1 + 1) +
+        " / " +
+        images1.length;
     }
 
-    function nextImage() {
-      currentImage++;
 
-      if (currentImage >= images.length) {
-        currentImage = 0;
+    function nextImage1() {
+
+      currentImage1++;
+
+      if (currentImage1 >= images1.length) {
+        currentImage1 = 0;
       }
 
-      showImage();
+      showImage1();
     }
 
-    function previousImage() {
-      currentImage--;
 
-      if (currentImage < 0) {
-        currentImage = images.length - 1;
+    function previousImage1() {
+
+      currentImage1--;
+
+      if (currentImage1 < 0) {
+        currentImage1 =
+          images1.length - 1;
       }
 
-      showImage();
+      showImage1();
     }
 
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "ArrowRight") {
-        nextImage();
+
+
+    /* =========================
+       ZWEITES BILDKARUSSELL
+       ========================= */
+
+    const images2 = [
+      "bilder/Handbuch(22).jpg",
+      "bilder/Handbuch(23).jpg",
+      "bilder/Handbuch(24).jpg",
+      "bilder/Handbuch(25).jpg",
+      "bilder/Handbuch(26).jpg",
+      "bilder/Handbuch(27).jpg",
+      "bilder/Handbuch(28).jpg",
+      "bilder/Handbuch(29).jpg",
+      "bilder/Handbuch(30).jpg",
+      "bilder/Handbuch(31).jpg",
+      "bilder/Handbuch(32).jpg",
+      "bilder/Handbuch(33).jpg",
+      "bilder/Handbuch(34).jpg",
+      "bilder/Handbuch(35).jpg",
+      "bilder/Handbuch(36).jpg",
+      "bilder/Handbuch(37).jpg",
+      "bilder/Handbuch(38).jpg"
+    ];
+
+    let currentImage2 = 0;
+
+    const imageElement2 =
+      document.getElementById("image2");
+
+    const counterElement2 =
+      document.getElementById("counter2");
+
+
+    function showImage2() {
+
+      imageElement2.src =
+        images2[currentImage2];
+
+      counterElement2.textContent =
+        (currentImage2 + 1) +
+        " / " +
+        images2.length;
+    }
+
+
+    function nextImage2() {
+
+      currentImage2++;
+
+      if (currentImage2 >= images2.length) {
+        currentImage2 = 0;
       }
 
-      if (event.key === "ArrowLeft") {
-        previousImage();
-      }
-    });
+      showImage2();
+    }
 
-    showImage();
+
+    function previousImage2() {
+
+      currentImage2--;
+
+      if (currentImage2 < 0) {
+        currentImage2 =
+          images2.length - 1;
+      }
+
+      showImage2();
+    }
+
+
+
+    /* Beide Karussells beim Start laden */
+
+    showImage1();
+    showImage2();
+
   </script>
 
 </body>
